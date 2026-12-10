@@ -14,7 +14,7 @@ VARIABLES DE DISEÑO Y TEMA
 --text-secondary: #475569;
 --border-subtle: #e2e8f0;
 
-/* Colores de la cabecera */
+/* Colores de la cabecera y acentos */
 --header-bg-start: #0b1526;
 --header-bg-mid: #142640;
 --header-bg-end: #1c2841;
@@ -23,6 +23,12 @@ VARIABLES DE DISEÑO Y TEMA
 --accent-violet: #a78bfa;
 --header-text: #f8fafc;
 --header-muted: #cbd5e1;
+
+/* Superficie del pie de página */
+--footer-bg: #f8fafc;
+--footer-pill-bg: rgba(124, 58, 237, 0.08);
+--footer-pill-border: rgba(124, 58, 237, 0.22);
+--footer-pill-text: #4c1d95;
 
 /* Bordes y sombras */
 --radius-lg: 16px;
@@ -38,6 +44,10 @@ VARIABLES DE DISEÑO Y TEMA
 --text-primary: #f1f5f9;
 --text-secondary: #94a3b8;
 --border-subtle: #1f2937;
+--footer-bg: #0c1322;
+--footer-pill-bg: rgba(167, 139, 250, 0.12);
+--footer-pill-border: rgba(167, 139, 250, 0.28);
+--footer-pill-text: #ddd6fe;
 --shadow-card: 0 24px 52px -15px rgba(0, 0, 0, 0.65);
 }
 }
@@ -49,6 +59,10 @@ body.theme-light {
 --text-primary: #0f172a;
 --text-secondary: #475569;
 --border-subtle: #e2e8f0;
+--footer-bg: #f8fafc;
+--footer-pill-bg: rgba(124, 58, 237, 0.08);
+--footer-pill-border: rgba(124, 58, 237, 0.22);
+--footer-pill-text: #4c1d95;
 --shadow-card: 0 22px 48px -14px rgba(11, 21, 38, 0.18);
 }
 
@@ -58,6 +72,10 @@ body.theme-dark {
 --text-primary: #f1f5f9;
 --text-secondary: #94a3b8;
 --border-subtle: #1f2937;
+--footer-bg: #0c1322;
+--footer-pill-bg: rgba(167, 139, 250, 0.12);
+--footer-pill-border: rgba(167, 139, 250, 0.28);
+--footer-pill-text: #ddd6fe;
 --shadow-card: 0 24px 52px -15px rgba(0, 0, 0, 0.65);
 }
 
@@ -267,20 +285,94 @@ margin-bottom: 0;
 }
 
 /* --------------------------------------------------------------------------
-6. PIE DE PÁGINA (#footer)
+6. PIE DE PÁGINA PROFESIONAL (#footer)
 -------------------------------------------------------------------------- */
 #footer {
-padding: 1rem 2rem;
+background-color: var(--footer-bg);
+border-top: 2px solid transparent;
+border-image: linear-gradient(90deg, var(--accent-gold), var(--accent-violet), transparent) 1;
+padding: 1.65rem 2.25rem 1.35rem;
+color: var(--text-secondary);
+transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-content {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+padding-bottom: 1.15rem;
+}
+
+.footer-about {
+display: flex;
+flex-direction: column;
+gap: 0.45rem;
+}
+
+.footer-brand {
+display: inline-flex;
+align-items: center;
+gap: 0.55rem;
+font-size: 0.96rem;
+color: var(--text-primary);
+letter-spacing: -0.01em;
+}
+
+.footer-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--accent-gold), var(--accent-violet));
+box-shadow: 0 0 8px rgba(167, 139, 250, 0.55);
+flex-shrink: 0;
+}
+
+.footer-description {
+font-size: 0.9rem;
+line-height: 1.65;
+color: var(--text-secondary);
+max-width: 66ch;
+}
+
+.footer-description strong {
+color: var(--text-primary);
+font-weight: 600;
+}
+
+/* Etiquetas temáticas del proyecto */
+.footer-tags {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+}
+
+.footer-pill {
+display: inline-flex;
+align-items: center;
+padding: 0.26rem 0.72rem;
+font-size: 0.76rem;
+font-weight: 600;
+color: var(--footer-pill-text);
+background-color: var(--footer-pill-bg);
+border: 1px solid var(--footer-pill-border);
+border-radius: 999px;
+letter-spacing: 0.01em;
+}
+
+/* Barra inferior de créditos y rama */
+.footer-bottom {
+padding-top: 1rem;
 border-top: 1px solid var(--border-subtle);
 display: flex;
 justify-content: space-between;
 align-items: center;
-font-size: 0.85rem;
+flex-wrap: wrap;
+gap: 0.65rem;
+font-size: 0.82rem;
 color: var(--text-secondary);
-background-color: rgba(148, 163, 184, 0.06);
 }
 
-#footer strong {
+.footer-branch strong {
 color: var(--text-primary);
 }
 
@@ -428,9 +520,11 @@ font-size: 1.45rem;
 }
 
 #footer {
+padding: 1.35rem 1.25rem 1.15rem;
+}
+
+.footer-bottom {
 flex-direction: column;
-gap: 0.35rem;
-text-align: center;
-padding: 1rem;
+align-items: flex-start;
 }
 }
