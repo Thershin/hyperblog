@@ -1,15 +1,206 @@
-<html>
-  <head>
-    <title>Versión 2.0</title>
-    <link rel="stylesheet" href="css/estilos.css" />
-  </head>
-  <body>
-    <div id="container">
-      <div id="post">
-        <h1>Bienvenido al Blogpost Versión 2.0</h1>
-        <p>Y este es el parrafo de inicio donde vamos a explicar las cosas increíbles que se pueden hacer con ramas</p>
-        <p>Agrego este parrafo para hacer un push</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyperblog — Versión 2.0</title>
+
+  <!-- Hoja de estilos externa ubicada en tu carpeta CSS -->
+  <link rel="stylesheet" href="CSS/estilos.css" />
+</head>
+<body>
+  <div id="container">
+    <!-- CABECERA PROFESIONAL CON LUFFY GEAR 5 -->
+    <header id="cabecera">
+      <div class="cabecera-brand">
+        <div class="avatar-frame">
+          <!-- Ruta exacta a tu carpeta local Imagenes y archivo Luffy.jpg -->
+          <img
+            id="logo-luffy"
+            src="Imagenes/Luffy.jpg"
+            alt="Monkey D. Luffy Gear 5 frente a la luna llena en Hyperblog"
+          />
+
+          <!-- Respaldo vectorial automático en caso de que la imagen no cargue -->
+          <svg
+            id="luffy-fallback"
+            viewBox="0 0 120 120"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Emblema temporal de Luna Llena y Gear 5"
+          >
+            <defs>
+              <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b1526" />
+                <stop offset="100%" stop-color="#1e3a5f" />
+              </linearGradient>
+              <radialGradient id="moonGlow" cx="50%" cy="42%" r="42%">
+                <stop offset="0%" stop-color="#fffbeb" />
+                <stop offset="72%" stop-color="#fde68a" />
+                <stop offset="100%" stop-color="#d6c294" />
+              </radialGradient>
+            </defs>
+            <rect width="120" height="120" fill="url(#nightSky)" />
+            <circle cx="60" cy="48" r="34" fill="url(#moonGlow)" />
+            <path
+              d="M12 86 C20 72, 38 72, 46 82 C54 70, 74 70, 82 82 C92 74, 106 76, 112 88 L120 120 L0 120 Z"
+              fill="#f8fafc"
+              opacity="0.92"
+            />
+            <path
+              d="M28 84 Q60 68 92 84"
+              fill="none"
+              stroke="#a78bfa"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="cabecera-info">
+          <span class="brand-title">Hyperblog</span>
+          <span id="tagline">Tu blog de confianza para dominar Git y GitHub</span>
+        </div>
+      </div>
+
+      <div class="cabecera-meta">
+        <span class="version-badge">
+          <span class="version-dot" aria-hidden="true"></span>
+          Versión 2.0
+        </span>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DEL ARTÍCULO -->
+    <main id="post">
+      <h1>Bienvenido al Blogpost Versión 2.0</h1>
+      <p>
+        Y este es el párrafo de inicio donde vamos a explicar las cosas increíbles que se
+        pueden hacer con ramas.
+      </p>
+      <p>Agrego este párrafo para hacer un push.</p>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="footer">
+      <span>Hecho con dedicación en el curso de <strong>Git y GitHub</strong></span>
+      <span>Rama: <strong>header</strong></span>
+    </footer>
+  </div>
+
+  <!--
+    PANEL DE RESPALDO:
+    Permanece oculto en tu equipo mientras "Imagenes/Luffy.jpg" cargue correctamente.
+  -->
+  <aside id="preview-helper" aria-label="Herramienta de respaldo de imagen">
+    <div class="helper-row">
+      <p class="helper-text">
+        <strong>Imagen no encontrada en <code>Imagenes/Luffy.jpg</code>:</strong> selecciona tu archivo para probarlo o verifica la ruta en tu carpeta.
+      </p>
+      <div class="helper-actions">
+        <input id="luffy-file-input" type="file" accept="image/*" hidden />
+        <button type="button" id="btn-cargar-luffy" class="helper-btn helper-btn-primary">
+          Cargar tu Luffy.jpg
+        </button>
+        <button type="button" id="btn-toggle-tema" class="helper-btn helper-btn-secondary">
+          Cambiar tema
+        </button>
       </div>
     </div>
-  </body>
+
+    <div id="slider-wrap" class="helper-slider-wrap">
+      <label for="pos-slider">Ajustar encuadre vertical:</label>
+      <input id="pos-slider" type="range" min="15" max="65" value="42" />
+      <span id="pos-valor" class="helper-code">object-position: center 42%;</span>
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * Gestiona el respaldo visual en caso de que la ruta Imagenes/Luffy.jpg no cargue.
+     * Si la imagen local existe en la carpeta correcta, este script no muestra ningún panel extra.
+     */
+    (function inicializarRespaldoLuffy() {
+      try {
+        const imgLuffy = document.getElementById('logo-luffy');
+        const svgFallback = document.getElementById('luffy-fallback');
+        const previewHelper = document.getElementById('preview-helper');
+        const fileInput = document.getElementById('luffy-file-input');
+        const btnCargar = document.getElementById('btn-cargar-luffy');
+        const btnTema = document.getElementById('btn-toggle-tema');
+        const sliderWrap = document.getElementById('slider-wrap');
+        const posSlider = document.getElementById('pos-slider');
+        const posValor = document.getElementById('pos-valor');
+
+        if (!imgLuffy || !svgFallback || !previewHelper) return;
+
+        let currentObjectUrl = null;
+
+        /** Muestra el emblema SVG y el selector auxiliar si falla la carga de la imagen */
+        function activarRespaldo() {
+          imgLuffy.style.display = 'none';
+          svgFallback.style.display = 'block';
+          previewHelper.classList.add('is-visible');
+        }
+
+        imgLuffy.addEventListener('error', activarRespaldo);
+
+        // Comprueba si la imagen ya falló antes de que se registrara el evento
+        if (imgLuffy.complete && imgLuffy.naturalWidth === 0) {
+          activarRespaldo();
+        }
+
+        // Permite seleccionar la imagen manualmente si no se encontró en la ruta local
+        if (btnCargar && fileInput) {
+          btnCargar.addEventListener('click', function () {
+            fileInput.click();
+          });
+
+          fileInput.addEventListener('change', function (evento) {
+            const archivo = evento.target.files && evento.target.files[0];
+            if (!archivo) return;
+
+            if (currentObjectUrl) {
+              URL.revokeObjectURL(currentObjectUrl);
+            }
+
+            currentObjectUrl = URL.createObjectURL(archivo);
+            imgLuffy.removeEventListener('error', activarRespaldo);
+            imgLuffy.src = currentObjectUrl;
+            imgLuffy.style.display = 'block';
+            svgFallback.style.display = 'none';
+
+            if (sliderWrap) {
+              sliderWrap.classList.add('is-visible');
+            }
+            btnCargar.textContent = 'Cambiar imagen';
+          });
+        }
+
+        // Control para ajustar el encuadre vertical en vivo
+        if (posSlider && posValor) {
+          posSlider.addEventListener('input', function () {
+            const porcentaje = posSlider.value;
+            imgLuffy.style.objectPosition = 'center ' + porcentaje + '%';
+            posValor.textContent = 'object-position: center ' + porcentaje + '%;';
+          });
+        }
+
+        // Alternador manual de tema claro y oscuro
+        if (btnTema) {
+          btnTema.addEventListener('click', function () {
+            const prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const estaOscuro = document.body.classList.contains('theme-dark') ||
+              (!document.body.classList.contains('theme-light') && prefiereOscuro);
+
+            document.body.classList.toggle('theme-dark', !estaOscuro);
+            document.body.classList.toggle('theme-light', estaOscuro);
+          });
+        }
+      } catch (error) {
+        console.error('Error al inicializar el respaldo de imagen:', error);
+      }
+    })();
+  </script>
+</body>
 </html>
